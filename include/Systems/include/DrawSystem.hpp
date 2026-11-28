@@ -1,6 +1,5 @@
 #pragma once
 #include <SFML/Graphics.hpp>
-#include <algorithm>
 #include <cstddef>
 #include <vector>
 #include "Engine/Engine.h"
@@ -26,13 +25,12 @@ namespace ces {
                 return;
             }
 
-            if (count > this->allocatedCount) {
-                const std::size_t newCapacity = std::max(count, this->allocatedCount + (this->allocatedCount / 2));
-                this->staging.resize(newCapacity);
-                if (!this->vertices.create(newCapacity)) {
+            if (count != this->allocatedCount) {
+                this->staging.resize(count);
+                if (!this->vertices.create(count)) {
                     return;
                 }
-                this->allocatedCount = newCapacity;
+                this->allocatedCount = count;
             }
 
 #pragma omp parallel for schedule(static)
@@ -41,10 +39,8 @@ namespace ces {
                 this->staging[i] = sf::Vertex{ {t.x, t.y}, t.color };
             }
 
-            if (!this->vertices.update(this->staging.data(), count, 0)) {
-                return;
-            }
-            this->window.draw(this->vertices, 0, count);
+            this->vertices.update(this->staging.data());
+            this->window.draw(this->vertices);
         }
     };
 }
