@@ -1,4 +1,4 @@
-#include "../include/ces.h" // or #include <ces.h>
+#include "../include/ces.h"
 #include <cmath>
 #include <cstdint>
 #include <functional>
@@ -37,8 +37,8 @@ int main() {
         1000.0f
     );
 
-    engine.addSystem<ces::MovementSystem>();
-    engine.addSystem<ces::DrawSystem>();
+	engine.addSystem<ces::DrawSystem>();
+	engine.addSystem<ces::MovementSystem>();
 
     auto& registry = engine.getRegistry();
     auto& transformPool = registry.getPool<ces::Transform>();
@@ -113,6 +113,7 @@ int main() {
                 t.y = centerY + sinA * radius;
                 v.vx = -sinA * 0.1f;
                 v.vy = cosA * 0.1f;
+
             }
         }
     }
